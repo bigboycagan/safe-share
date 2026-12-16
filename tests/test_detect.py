@@ -91,6 +91,8 @@ class SecretTests(unittest.TestCase):
             "pwd: Tr0ub4dor&3": "Tr0ub4dor&3",
             "token=abcDEF123456789xyz": "abcDEF123456789xyz",
             "password: password123": "password123",
+            "Merhaba, \u015fifrem: Deneme2026! ve": "Deneme2026!",
+            "Hi, password: Xk29fjQm7": "Xk29fjQm7",
             "pass: hunter22x": "hunter22x",
         }
         for text, value in cases.items():

@@ -483,7 +483,9 @@ def _detect_secret_assignments(text, out):
                 continue  # CHALLENGE_PASSWORD: "challengePassword"
             if g == first_value + 3 and re.fullmatch(r"[a-z]+(?:_[a-z0-9]+)+", value):
                 continue  # index_url_user_password = index_info (a variable)
-            if g == first_value + 3 and re.search(r",[ \t]*$", text[max(0, m.start(key_group) - 3):m.start(key_group)]):
+            if (g == first_value + 3 and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", value)
+                    and re.match(r"[ \t]*=(?!=)", text[m.end(key_group):m.end(key_group) + 4])
+                    and re.search(r",[ \t]*$", text[max(0, m.start(key_group) - 3):m.start(key_group)])):
                 continue  # username, password = split (tuple unpacking)
             if len(value.strip()) < 3 or not re.search(r"[A-Za-z0-9]", value):
                 continue
