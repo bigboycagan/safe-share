@@ -1,0 +1,4 @@
+Deploy failed. Config used:
+REDIS_URL=redis://default:[PASSWORD_1]@[HOST_1]:6379
+STRIPE_WEBHOOK_SECRET=[STRIPE_KEY_1]
+Contact on-call: [EMAIL_1]

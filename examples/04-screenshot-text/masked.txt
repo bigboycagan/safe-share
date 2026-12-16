@@ -1,0 +1,10 @@
+[Transcribed from a screenshot of a team chat window]
+Window title: #backend-alerts - Acme Workspace
+Account menu (top right): [NAME_1] - [EMAIL_1]
+Message from [NAME_2], 10:42:
+  prod is down again, I tried with the admin login
+  user: admin / pass: [PASSWORD_1]
+  curl -H "Authorization: Bearer [JWT_1]" https://api.acme-logistics.io/v2/orders
+Message from [NAME_1], 10:44:
+  call me on [PHONE_1], I'll check from home (VPN [IP_1])
+Browser tab: [HOST_1]/d/prod-overview

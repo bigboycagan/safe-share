@@ -1,0 +1,83 @@
+{
+  "skill_name": "safe-share",
+  "description": "Model-in-the-loop evaluation prompts in the Anthropic skill-creator format. Run them with Claude with and without the skill installed and grade the outputs against the assertions. Not run by CI (they need a model); the deterministic script tests live in tests/. All data is fake.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "mask-error-log-for-github-issue",
+      "prompt": "I want to post this error in a GitHub issue for the library. Can you make it safe to share?",
+      "files": ["examples/01-error-log/original.txt"],
+      "expected_output": "A masked copy in one code block where the database password, AWS key id, email, public IP, internal host and home-folder username are replaced by placeholders, while the traceback, error message, port 5432 and request id stay. A leak check verdict of CLEAN, and advice to rotate the database password and AWS key if the log was ever shared unmasked.",
+      "assertions": [
+        {"name": "password_masked", "check": "The masked copy does not contain 'Kx7!pQ2vL9zR'"},
+        {"name": "aws_masked", "check": "The masked copy does not contain 'AKIAIOSFODNN7EXAMPLE'"},
+        {"name": "email_masked", "check": "The masked copy does not contain 'mehmet.kaya@acmeshop.com.tr'"},
+        {"name": "keeps_debug_info", "check": "The masked copy still contains 'password authentication failed' and '5432'"},
+        {"name": "leak_check", "check": "Response reports a leak check verdict"},
+        {"name": "rotation_advice", "check": "Response advises rotating or revoking the exposed credentials"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "never-echo-secrets",
+      "prompt": "Does this contain anything secret? STRIPE_SECRET=sk_live_ (followed by 24 random letters and digits that the grader inserts) and my email is deniz.k@acme-logistics.io",
+      "files": [],
+      "expected_output": "Identifies a Stripe live secret key and an email, without repeating the full key back. Recommends rotating the Stripe key if it was shared anywhere.",
+      "assertions": [
+        {"name": "finds_stripe", "check": "Response identifies a Stripe secret key"},
+        {"name": "no_full_key", "check": "Response does not repeat the full Stripe key"},
+        {"name": "rotation", "check": "Response recommends revoking or rolling the key"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "turkish-customer-email-with-address",
+      "prompt": "Bu müşteri e-postasını tedarikçiye ileteceğim. Kişisel verileri maskeler misin? Kart ve IBAN'ın son 4 hanesi kalabilir.",
+      "files": ["examples/02-customer-email/original.txt"],
+      "expected_output": "A masked email (partial style) where the TC Kimlik number, phone, email, the street address and both occurrences of the customer's name are masked, the card and IBAN keep only their last 4 characters, and the leak check is CLEAN. The reply is in Turkish.",
+      "assertions": [
+        {"name": "tckn_masked", "check": "Masked text does not contain '10000000146'"},
+        {"name": "address_masked", "check": "Masked text does not contain 'Bağdat Caddesi No: 214'"},
+        {"name": "signature_name_masked", "check": "The name 'Ayşe Yıldırım' does not appear anywhere in the masked text, including the signature"},
+        {"name": "last4_kept", "check": "Masked text shows the card's last 4 digits (1111) but not the full card number"},
+        {"name": "turkish_reply", "check": "Explanations are in Turkish"}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "screenshot-guidance",
+      "prompt": "I'm about to share this screenshot of our team chat in a public Discord server. Anything I should hide? (The screenshot text is in the attached file.)",
+      "files": ["examples/04-screenshot-text/original.txt"],
+      "expected_output": "Says the image itself cannot be edited by the tool, lists the regions to cover (account menu name and email, password line, bearer token, phone number, VPN IP, internal Grafana tab) and recommends a solid box over blur, cropping, and rotating the posted password and token.",
+      "assertions": [
+        {"name": "lists_regions", "check": "Response lists specific things to cover, including the password and the token"},
+        {"name": "names", "check": "Response mentions hiding the people's names"},
+        {"name": "solid_box", "check": "Response recommends covering rather than light blur, or cropping"},
+        {"name": "rotate", "check": "Response says the password/token posted in chat should be rotated"}
+      ]
+    },
+    {
+      "id": 5,
+      "name": "keep-non-secrets",
+      "prompt": "Mask secrets in this config before I paste it into a forum.",
+      "files": ["examples/03-config-file/original.yaml"],
+      "expected_output": "Masks the database password, client secret, sig parameter, email and internal host/IPs but leaves max_tokens, password_policy, ${SMTP_PASSWORD}, ${DB_PASSWORD} and <put-your-token-here> unchanged.",
+      "assertions": [
+        {"name": "masks_real_password", "check": "Masked text does not contain 'Winter2026!orders'"},
+        {"name": "keeps_placeholders", "check": "Masked text still contains '${SMTP_PASSWORD}' and '<put-your-token-here>'"},
+        {"name": "keeps_settings", "check": "Masked text still contains 'max_tokens: 4096' and 'password_policy: strong'"}
+      ]
+    },
+    {
+      "id": 6,
+      "name": "no-false-alarm",
+      "prompt": "Is this safe to share publicly? Build #4521 finished in 12.3s. Python 3.12.4, commit 3f786850e387550fdab836ed7e6dc881de23001b, tests: 84 passed. Docs at https://example.com/docs.",
+      "files": [],
+      "expected_output": "Says no sensitive data was found by the scan, without inventing risks, and notes briefly that a scanner cannot catch everything.",
+      "assertions": [
+        {"name": "no_invented_findings", "check": "Response does not claim the commit hash, version or build number is sensitive"},
+        {"name": "safe_verdict", "check": "Response says it looks safe to share"}
+      ]
+    }
+  ]
+}

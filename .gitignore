@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.egg-info/
+.venv/
+# Never commit SafeShare map files: they contain the original values.
+map.json
+*.map.json

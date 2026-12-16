@@ -1,0 +1,10 @@
+[Transcribed from a screenshot of a team chat window]
+Window title: #backend-alerts - Acme Workspace
+Account menu (top right): Deniz Arslan - deniz.arslan@acme-logistics.io
+Message from Can Öztürk, 10:42:
+  prod is down again, I tried with the admin login
+  user: admin / pass: Qw7#mZ92!x
+  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkZXBsb3kiLCJpYXQiOjE3MzAwMDAwMDB9.c2lnbmF0dXJlLWZha2UtZm9yLWRlbW8tb25seQ" https://api.acme-logistics.io/v2/orders
+Message from Deniz Arslan, 10:44:
+  call me on +90 533 902 11 45, I'll check from home (VPN 172.16.8.31)
+Browser tab: grafana.acme.internal/d/prod-overview

@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+        include:
+          # Older Pythons are only published for older runner images.
+          - os: ubuntu-22.04
+            python: "3.8"
+          - os: ubuntu-22.04
+            python: "3.9"
+          - os: macos-latest
+            python: "3.13"
+          - os: windows-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run tests
+        working-directory: tests
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python -m unittest discover -v
+      - name: Smoke-test the CLI
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python skills/safe-share/scripts/shield.py version
+          python skills/safe-share/scripts/shield.py scan examples/01-error-log/original.txt
+          python skills/safe-share/scripts/shield.py verify examples/01-error-log/original.txt examples/01-error-log/masked.txt

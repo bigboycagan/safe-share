@@ -1,0 +1,1 @@
+Summary: [NAME_1] ([EMAIL_1], [PHONE_1]) reports order 77120 arrived damaged and asks for a refund to [IBAN_1]. He called twice and was promised a reply at [EMAIL_1] within 48 hours. Suggested action: apologize, issue the refund, confirm by email.

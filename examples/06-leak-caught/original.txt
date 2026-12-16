@@ -1,0 +1,4 @@
+Deploy failed. Config used:
+REDIS_URL=redis://default:Hx82KqLmZp41VtWs@cache.acme.internal:6379
+STRIPE_WEBHOOK_SECRET=whsec_Rk81mQz7XpL2vN4tYc9w
+Contact on-call: selin.aydin@acme-logistics.io

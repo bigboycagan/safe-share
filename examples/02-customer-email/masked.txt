@@ -1,0 +1,17 @@
+Konu: İade talebi #58213
+
+Merhaba,
+
+Ad Soyad: [NAME A. Y.]
+TC Kimlik: [TCKN_1]
+Cep: [PHONE …90]
+E-posta: a•••@gmail.com
+Adres: [ADDRESS_1], Kadıköy / İstanbul
+
+3 Mart'ta aldığım ürünü iade etmek istiyorum. Tutarın şu hesaba yatırılmasını rica ederim:
+IBAN: [IBAN TR…1326]
+
+Kartımın son kullanma tarihi geçtiği için [CARD …1111] numaralı kart artık kullanılmıyor.
+
+Teşekkürler,
+[NAME A. Y.]

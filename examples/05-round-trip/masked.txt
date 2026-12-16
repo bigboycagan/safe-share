@@ -1,0 +1,5 @@
+Customer complaint to summarize:
+From: [NAME_1] <[EMAIL_1]>
+Phone: [PHONE_1]
+Order 77120 arrived damaged. Refund to [IBAN_1] please.
+I called twice; the agent said someone would contact [EMAIL_1] within 48 hours.

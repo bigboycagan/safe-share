@@ -1,0 +1,15 @@
+$ python manage.py migrate
+Traceback (most recent call last):
+  File "/home/[USER_1]/projects/shop/manage.py", line 22, in <module>
+    main()
+  File "/home/[USER_1]/projects/shop/db/connect.py", line 41, in connect
+    conn = psycopg2.connect(os.environ["DATABASE_URL"])
+psycopg2.OperationalError: connection to server at "[HOST_1]" ([IP_1]), port 5432 failed: FATAL:  password authentication failed for user "shop_admin"
+
+Environment:
+DATABASE_URL=postgres://shop_admin:[PASSWORD_1]@[HOST_1]:5432/shop
+AWS_ACCESS_KEY_ID=[AWS_KEY_1]
+SENTRY_DSN_OWNER=[EMAIL_1]
+DEBUG=True
+WORKERS=4
+Request from [IP_2] at 2026-03-14 09:41:07, request id 8f14e45f-ceea-467a-9575-7b1b1d0c8e21

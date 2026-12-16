@@ -1,0 +1,19 @@
+# app.yaml (staging)
+app:
+  name: order-service
+  max_tokens: 4096
+  password_policy: strong
+database:
+  host: db.staging.corp
+  user: orders
+  password: "Winter2026!orders"
+  url_template: "postgres://user:${DB_PASSWORD}@db:5432/orders"
+smtp:
+  username: alerts@acme-logistics.io
+  password: ${SMTP_PASSWORD}
+api:
+  token: <put-your-token-here>
+  client_secret: 9cQz4R7tWm2LxP8vKd3s
+  callback: https://acme-logistics.io/hooks?sig=a7Fq29XkLm40PzQw&id=42
+monitoring:
+  allowed_ips: [10.0.4.0, 192.168.1.20]

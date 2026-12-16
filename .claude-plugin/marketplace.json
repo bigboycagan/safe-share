@@ -1,0 +1,27 @@
+{
+  "name": "safe-share",
+  "owner": {
+    "name": "bigboycagan"
+  },
+  "metadata": {
+    "description": "SafeShare: a privacy check before you share text with anyone, including AI tools.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "safe-share",
+      "description": "Find and mask personal data and secrets (emails, phones, IBANs, cards, national IDs, API keys, passwords, private keys) before sharing logs, configs, emails or screenshot text. Consistent placeholders, leak check, offline and stdlib-only.",
+      "version": "1.0.0",
+      "author": {
+        "name": "bigboycagan"
+      },
+      "homepage": "https://github.com/bigboycagan/safe-share",
+      "repository": "https://github.com/bigboycagan/safe-share",
+      "license": "MIT",
+      "keywords": ["privacy", "redaction", "pii", "secrets", "masking", "security"],
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/safe-share"]
+    }
+  ]
+}
